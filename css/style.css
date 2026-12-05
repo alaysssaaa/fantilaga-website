@@ -892,3 +892,54 @@ h1 em, h2 em {
         grid-column: 1 / -1;
     }
 }
+
+/* 13. MOBILE PHONE FORMAT */
+
+@media (max-width: 480px) {
+
+    .hero-content h1 {
+        font-size: 54px;
+    }
+
+    .hero-buttons {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .story-heading h2,
+    .section-heading h2,
+    .quiz-intro h2,
+    .ordering-heading h2,
+    .order-heading h2 {
+        font-size: 40px;
+    }
+
+    #quiz-options {
+        grid-template-columns: 1fr;
+    }
+
+    #order-form {
+        grid-template-columns: 1fr;
+    }
+
+    .form-full,
+    .form-submit,
+    .form-note {
+        grid-column: 1;
+    }
+
+    .footer-main {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-brand {
+        grid-column: auto;
+    }
+
+    .footer-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
