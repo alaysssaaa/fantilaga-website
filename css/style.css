@@ -232,3 +232,349 @@ h1 em, h2 em {
     padding-bottom: 5px;
 }
 
+/* 5. STORY */
+
+.story {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    background: var(--lilac);
+}
+
+.story-heading h2 {
+    color: var(--white);
+    font-size: clamp(42px, 5vw, 58px);
+}
+
+.story-heading h2 em {
+    color: var(--evergreen);
+}
+
+.story .eyebrow {
+    color: var(--evergreen);
+}
+
+.story-description p {
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 2;
+    margin-bottom: 20px;
+}
+
+.underlined-link {
+    display: inline-block;
+    color: var(--evergreen);
+    font-size: 12px;
+    font-weight: 700;
+    border-bottom: 1px solid var(--evergreen);
+    padding-bottom: 6px;
+    margin-top: 8px;
+}
+
+
+/* 6. OUR SCENTS */
+
+.scents {
+    background: var(--chiffon);
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 35px;
+    margin-bottom: 50px;
+}
+
+.section-heading h2 {
+    color: var(--plum);
+    font-size: clamp(42px, 5vw, 58px);
+}
+
+.section-heading h2 em {
+    color: var(--evergreen);
+}
+
+.section-intro {
+    max-width: 310px;
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--muted);
+}
+
+.scent-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.scent-card {
+    background: var(--white);
+    border: 1px solid var(--light-border);
+}
+
+.scent-image {
+    height: 320px;
+    overflow: hidden;
+    background: var(--apricot);
+}
+
+.scent-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.scent-info {
+    padding: 25px 23px 30px;
+}
+
+.scent-category {
+    color: var(--evergreen);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.scent-info h3 {
+    color: var(--plum);
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.scent-description {
+    font-size: 13px;
+    line-height: 1.9;
+    min-height: 75px;
+}
+
+.scent-notes {
+    color: var(--evergreen);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin: 20px 0;
+}
+
+.scent-link {
+    background: transparent;
+    color: var(--plum);
+    border: none;
+    border-bottom: 1px solid var(--lilac);
+    padding-bottom: 6px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.scent-link:hover {
+    color: var(--evergreen);
+}
+
+
+/* 7. SCENT QUIZ */
+
+.quiz-section {
+    background: #DDD4E1;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 70px;
+    align-items: center;
+}
+
+.quiz-intro h2 {
+    color: var(--plum);
+    font-size: clamp(43px, 5vw, 62px);
+    margin-bottom: 25px;
+}
+
+.quiz-intro h2 em {
+    color: var(--evergreen);
+}
+
+.quiz-intro > p:last-child {
+    max-width: 420px;
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 2;
+}
+
+.quiz-panel {
+    background: var(--chiffon);
+    padding: 40px;
+    border-top: 5px solid var(--plum);
+}
+
+.quiz-label {
+    color: var(--evergreen);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.quiz-panel h3 {
+    color: var(--plum);
+    font-size: 29px;
+    margin-bottom: 15px;
+}
+
+.quiz-panel p {
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.quiz-panel .button {
+    margin-top: 25px;
+}
+
+.quiz-topline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.quiz-topline p {
+    color: var(--evergreen);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.quiz-exit {
+    border: none;
+    background: transparent;
+    color: var(--plum);
+}
+
+.progress-track {
+    height: 6px;
+    width: 100%;
+    background: var(--lilac);
+    margin: 18px 0 28px;
+    overflow: hidden;
+}
+
+#progress-bar {
+    height: 100%;
+    width: 0;
+    background: var(--evergreen);
+    transition: width 0.2s ease;
+}
+
+#question-title {
+    font-size: 25px;
+}
+
+#question-description {
+    margin: 10px 0 20px;
+}
+
+#quiz-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+#quiz-options button {
+    background: var(--white);
+    color: var(--plum);
+    border: 1px solid var(--lilac);
+    padding: 14px;
+    min-height: 55px;
+    text-align: left;
+    font-size: 12px;
+}
+
+#quiz-options button:hover {
+    background: var(--sage);
+    color: var(--evergreen);
+}
+
+.quiz-back {
+    border: none;
+    background: transparent;
+    color: var(--plum);
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 20px;
+}
+
+.result-details {
+    background: var(--white);
+    padding: 18px;
+    margin: 20px 0;
+}
+
+.result-details p {
+    margin-bottom: 8px;
+}
+
+.result-details strong {
+    color: var(--evergreen);
+}
+
+
+/* 8. HOW TO ORDER */
+
+.ordering {
+    background: var(--sage);
+}
+
+.ordering-heading {
+    max-width: 650px;
+    margin-bottom: 50px;
+}
+
+.ordering-heading .eyebrow {
+    color: var(--evergreen);
+}
+
+.ordering-heading h2 {
+    color: var(--evergreen);
+    font-size: clamp(43px, 5vw, 60px);
+    margin-bottom: 20px;
+}
+
+.ordering-heading h2 em {
+    color: var(--plum);
+}
+
+.ordering-heading > p:last-child {
+    color: var(--ink);
+    font-size: 14px;
+    max-width: 450px;
+}
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 65px;
+}
+
+.step {
+    display: grid;
+    grid-template-columns: 65px 1fr;
+    gap: 18px;
+    padding: 27px 0;
+    border-top: 1px solid var(--evergreen);
+}
+
+.step-number {
+    font-family: 'Playfair Display', serif;
+    color: var(--plum);
+    font-size: 28px;
+}
+
+.step h3 {
+    color: var(--evergreen);
+    font-size: 24px;
+    margin-bottom: 9px;
+}
+
+.step p {
+    color: var(--ink);
+    font-size: 13px;
+    line-height: 1.9;
+}
