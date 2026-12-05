@@ -578,3 +578,317 @@ h1 em, h2 em {
     font-size: 13px;
     line-height: 1.9;
 }
+
+/* 9. ORDER SECTION */
+
+.order-section {
+    background: var(--chiffon);
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    align-items: start;
+    gap: 75px;
+}
+
+.order-heading {
+    padding-top: 15px;
+}
+
+.order-heading h2 {
+    color: var(--plum);
+    font-size: clamp(45px, 5vw, 65px);
+    margin-bottom: 22px;
+}
+
+.order-heading h2 em {
+    color: var(--evergreen);
+}
+
+.order-heading > p:last-child {
+    max-width: 380px;
+    font-size: 14px;
+    line-height: 2;
+}
+
+.order-form-wrap {
+    background: var(--white);
+    padding: 38px;
+    border-top: 5px solid var(--plum);
+}
+
+.form-heading {
+    margin-bottom: 28px;
+}
+
+.form-heading h3 {
+    color: var(--plum);
+    font-size: 28px;
+}
+
+#order-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-field label {
+    color: var(--evergreen);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+    width: 100%;
+    padding: 13px;
+    background: var(--chiffon);
+    color: var(--ink);
+    border: 1px solid var(--lilac);
+    border-radius: 0;
+    outline: none;
+    font-size: 12px;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+    border-color: var(--plum);
+}
+
+.form-field textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.form-full {
+    grid-column: 1 / -1;
+}
+
+.form-submit {
+    grid-column: 1 / -1;
+    justify-self: start;
+    margin-top: 5px;
+}
+
+.form-note {
+    grid-column: 1 / -1;
+    font-size: 11px;
+}
+
+
+/* 10. FOOTER */
+
+.site-footer {
+    background: var(--evergreen);
+    color: var(--chiffon);
+    padding: 65px 9% 25px;
+}
+
+.footer-main {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 55px;
+    padding-bottom: 55px;
+}
+
+.footer-logo {
+    color: var(--chiffon);
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+}
+
+.footer-brand p {
+    color: var(--chiffon);
+    font-size: 12px;
+    line-height: 2;
+    max-width: 270px;
+    margin-top: 15px;
+}
+
+.footer-label {
+    color: var(--apricot);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.footer-links a {
+    display: block;
+    color: var(--chiffon);
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.footer-links a:hover {
+    color: var(--apricot);
+}
+
+.footer-bottom {
+    border-top: 1px solid var(--sage);
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.footer-bottom p,
+.footer-bottom a {
+    color: var(--chiffon);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.footer-bottom a:hover {
+    color: var(--apricot);
+}
+
+
+/* 11. TABLET */
+
+@media (max-width: 1000px) {
+
+    .site-header {
+        padding: 0 5%;
+    }
+
+    .navigation {
+        gap: 17px;
+    }
+
+    .navigation a {
+        font-size: 11px;
+    }
+
+    .section-padding {
+        padding: 80px 6%;
+    }
+
+    .story,
+    .quiz-section,
+    .order-section {
+        gap: 40px;
+    }
+
+    .scent-grid {
+        gap: 15px;
+    }
+
+    .scent-info {
+        padding: 22px 17px;
+    }
+
+    .scent-info h3 {
+        font-size: 22px;
+    }
+
+    .footer-main {
+        gap: 30px;
+    }
+}
+
+
+/* 12. MOBILE */
+
+@media (max-width: 720px) {
+
+    .site-header {
+        min-height: 72px;
+        padding: 0 6%;
+        flex-wrap: wrap;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .navigation {
+        display: none;
+        width: 100%;
+        padding: 20px 0;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+    }
+
+    .navigation.active {
+        display: flex;
+    }
+
+    .navigation a {
+        font-size: 13px;
+    }
+
+    .hero {
+        min-height: 520px;
+        padding: 80px 7%;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(55px, 12vw, 75px);
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .section-padding {
+        padding: 70px 7%;
+    }
+
+    .story,
+    .quiz-section,
+    .order-section {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .section-heading {
+        display: block;
+    }
+
+    .section-intro {
+        margin-top: 18px;
+    }
+
+    .scent-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .scent-image {
+        height: 300px;
+    }
+
+    .scent-description {
+        min-height: auto;
+    }
+
+    .quiz-panel {
+        padding: 28px;
+    }
+
+    .steps-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .order-form-wrap {
+        padding: 27px;
+    }
+
+    .footer-main {
+        grid-template-columns: 1fr 1fr;
+        gap: 35px 25px;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+}
