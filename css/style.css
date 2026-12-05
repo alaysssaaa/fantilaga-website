@@ -1,0 +1,234 @@
+/* 1. BRAND COLORS */
+
+:root {
+    --plum: #6C5B7B;
+    --lilac: #A89BB5;
+    --apricot: #D4B2A7;
+    --chiffon: #EAE3DC;
+    --sage: #9CAF9A;
+    --evergreen: #4A5D4E;
+
+    --white: #FFFFFF;
+    --ink: #38313A;
+    --muted: #756D76;
+    --light-border: #D8CED9;
+}
+
+
+/* 2. GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--chiffon);
+    color: var(--ink);
+    line-height: 1.7;
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+p {
+    color: var(--muted);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+section {
+    scroll-margin-top: 85px;
+}
+
+.section-padding {
+    padding: 100px 9%;
+}
+
+.eyebrow {
+    color: var(--plum);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    margin-bottom: 20px;
+}
+
+h1 em, h2 em {
+    color: var(--plum);
+    font-weight: 400;
+}
+
+
+/* 3. NAVIGATION */
+
+.site-header {
+    width: 100%;
+    min-height: 82px;
+    padding: 0 9%;
+    background: var(--chiffon);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--light-border);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    color: var(--plum);
+    font-size: 34px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.logo span,
+.footer-logo span {
+    color: var(--apricot);
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.navigation a {
+    color: var(--evergreen);
+    font-size: 12px;
+    font-weight: 700;
+    transition: color 0.2s ease;
+}
+
+.navigation a:hover {
+    color: var(--plum);
+}
+
+.navigation .nav-order {
+    background: var(--plum);
+    color: var(--white);
+    padding: 12px 22px;
+}
+
+.navigation .nav-order:hover {
+    background: var(--evergreen);
+    color: var(--white);
+}
+
+.menu-toggle {
+    display: none;
+    border: 1px solid var(--plum);
+    background: transparent;
+    color: var(--plum);
+    padding: 8px 12px;
+    font-size: 20px;
+}
+
+
+/* 4. HERO SECTION */
+
+.hero {
+    min-height: 600px;
+    padding: 100px 9%;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(
+        115deg,
+        var(--chiffon) 0%,
+        var(--chiffon) 60%,
+        #DCCFD9 100%
+    );
+}
+
+.hero-content {
+    max-width: 760px;
+}
+
+.hero-content .eyebrow {
+    color: var(--evergreen);
+    margin-bottom: 25px;
+}
+
+.hero-content h1 {
+    color: var(--plum);
+    font-size: clamp(65px, 8vw, 100px);
+    letter-spacing: -2px;
+    line-height: 1;
+    margin-bottom: 28px;
+}
+
+.hero-content h1 em {
+    color: var(--evergreen);
+}
+
+.hero-description {
+    max-width: 520px;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 32px;
+    color: var(--ink);
+}
+
+.hero-buttons {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 24px;
+    font-size: 12px;
+    font-weight: 700;
+    border: 1px solid transparent;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.button-primary {
+    background: var(--plum);
+    color: var(--white);
+}
+
+.button-primary:hover {
+    background: var(--evergreen);
+}
+
+.text-link {
+    color: var(--plum);
+    font-size: 12px;
+    font-weight: 700;
+    border-bottom: 1px solid var(--lilac);
+    padding-bottom: 5px;
+}
+
