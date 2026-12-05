@@ -261,3 +261,55 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+/* ---------- ORDER FORM ---------- */
+
+    const orderForm = document.getElementById("order-form");
+
+    if (orderForm) {
+        const statusMessage = document.createElement("p");
+        statusMessage.style.cssText =
+            "grid-column: 1 / -1; font-size: 13px; font-weight: 700; display: none;";
+        orderForm.appendChild(statusMessage);
+
+        function showStatus(text, isError) {
+            statusMessage.textContent = text;
+            statusMessage.style.color = isError ? "#A33A3A" : "var(--evergreen)";
+            statusMessage.style.display = "block";
+        }
+
+        orderForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            const order = {
+                name: document.getElementById("customer-name").value.trim(),
+                email: document.getElementById("customer-email").value.trim(),
+                fragrance: document.getElementById("customer-fragrance").value,
+                quantity: document.getElementById("customer-quantity").value,
+                message: document.getElementById("customer-message").value.trim()
+            };
+
+            if (!order.name || !order.email || !order.fragrance || Number(order.quantity) < 1) {
+                showStatus("Please complete all required fields.", true);
+                return;
+            }
+
+            orderForm.reset();
+            document.getElementById("customer-quantity").value = 1;
+
+            showStatus(`Order submitted! Thank you, ${order.name}. We'll contact you by email to confirm.`, false);
+
+            if (SEND_EMAIL) {
+                const subject = encodeURIComponent(`New La el. Order — ${order.fragrance}`);
+                const body = encodeURIComponent(
+                    `Name: ${order.name}\n` +
+                    `Email: ${order.email}\n` +
+                    `Fragrance: ${order.fragrance}\n` +
+                    `Quantity: ${order.quantity}\n` +
+                    `Message: ${order.message || "-"}`
+                );
+                window.location.href = `mailto:${ORDER_EMAIL}?subject=${subject}&body=${body}`;
+            }
+        });
+    }
+
+});
