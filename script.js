@@ -3,9 +3,8 @@ console.log("La el. script loaded");
 document.addEventListener("DOMContentLoaded", () => {
 
     /* ---------- SETTINGS ---------- */
-    // false = the form only shows "Order submitted" (demo, nothing is sent)
-    // true  = also opens the customer's email app with the order pre-filled
-    const SEND_EMAIL = false;
+    
+    const WEB3FORMS_ACCESS_KEY = "f499a1a8-9b8e-43ff-acde-6a74634d2b17";
     const ORDER_EMAIL = "lael@gmail.com";
 
 
@@ -261,12 +260,16 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-/* ---------- ORDER FORM ---------- */
+    /* ---------- ORDER FORM ---------- */
 
     const orderForm = document.getElementById("order-form");
 
     if (orderForm) {
+        const submitBtn = orderForm.querySelector(".form-submit");
+        const submitLabel = submitBtn ? submitBtn.textContent : "";
+
         const statusMessage = document.createElement("p");
+        statusMessage.setAttribute("role", "status");
         statusMessage.style.cssText =
             "grid-column: 1 / -1; font-size: 13px; font-weight: 700; display: none;";
         orderForm.appendChild(statusMessage);
@@ -277,37 +280,104 @@ document.addEventListener("DOMContentLoaded", () => {
             statusMessage.style.display = "block";
         }
 
-        orderForm.addEventListener("submit", (event) => {
+        function setSending(isSending) {
+            if (!submitBtn) return;
+            submitBtn.disabled = isSending;
+            submitBtn.style.opacity = isSending ? "0.6" : "";
+            submitBtn.style.cursor = isSending ? "wait" : "";
+            submitBtn.textContent = isSending ? "Sending..." : submitLabel;
+        }
+
+        const emailConfigured = !WEB3FORMS_ACCESS_KEY.startsWith("YOUR_");
+
+        // Sends the order to your inbox through Web3Forms
+        async function sendOrderEmail(order) {
+            const response = await fetch("https://api.web3forms.com/submit", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json"
+                },
+                body: JSON.stringify({
+                    access_key: WEB3FORMS_ACCESS_KEY,
+                    subject: `New La el. Order - ${order.fragrance}`,
+                    from_name: "La el. Website",
+                    name: order.name,
+                    email: order.email,          // customer's email (Reply goes to them)
+                    fragrance: order.fragrance,
+                    quantity: String(order.quantity),
+                    message: order.message || "-"
+                })
+            });
+
+            const result = await response.json().catch(() => ({}));
+
+            if (!response.ok || !result.success) {
+                throw new Error(`Web3Forms error: ${result.message || response.status}`);
+            }
+        }
+
+        // Backup: opens the customer's email app with the order pre-filled
+        function sendWithMailto(order) {
+            const subject = encodeURIComponent(`New La el. Order - ${order.fragrance}`);
+            const body = encodeURIComponent(
+                `Name: ${order.name}\n` +
+                `Email: ${order.email}\n` +
+                `Fragrance: ${order.fragrance}\n` +
+                `Quantity: ${order.quantity}\n` +
+                `Message: ${order.message || "-"}`
+            );
+            window.location.href = `mailto:${ORDER_EMAIL}?subject=${subject}&body=${body}`;
+        }
+
+        function resetForm() {
+            orderForm.reset();
+            document.getElementById("customer-quantity").value = 1;
+        }
+
+        orderForm.addEventListener("submit", async (event) => {
             event.preventDefault();
 
             const order = {
                 name: document.getElementById("customer-name").value.trim(),
                 email: document.getElementById("customer-email").value.trim(),
                 fragrance: document.getElementById("customer-fragrance").value,
-                quantity: document.getElementById("customer-quantity").value,
+                quantity: parseInt(document.getElementById("customer-quantity").value, 10),
                 message: document.getElementById("customer-message").value.trim()
             };
 
-            if (!order.name || !order.email || !order.fragrance || Number(order.quantity) < 1) {
+            const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(order.email);
+
+            if (!order.name || !order.fragrance || !(order.quantity >= 1)) {
                 showStatus("Please complete all required fields.", true);
                 return;
             }
+            if (!emailOk) {
+                showStatus("Please enter a valid email address.", true);
+                return;
+            }
 
-            orderForm.reset();
-            document.getElementById("customer-quantity").value = 1;
+            // Web3Forms key not set yet -> use the mailto backup
+            if (!emailConfigured) {
+                console.warn("Web3Forms key not set in script.js - using mailto backup.");
+                sendWithMailto(order);
+                showStatus("Opening your email app to send the order. Please press Send there to finish.", false);
+                return;
+            }
 
-            showStatus(`Order submitted! Thank you, ${order.name}. We'll contact you by email to confirm.`, false);
+            setSending(true);
+            showStatus("Sending your order...", false);
 
-            if (SEND_EMAIL) {
-                const subject = encodeURIComponent(`New La el. Order — ${order.fragrance}`);
-                const body = encodeURIComponent(
-                    `Name: ${order.name}\n` +
-                    `Email: ${order.email}\n` +
-                    `Fragrance: ${order.fragrance}\n` +
-                    `Quantity: ${order.quantity}\n` +
-                    `Message: ${order.message || "-"}`
-                );
-                window.location.href = `mailto:${ORDER_EMAIL}?subject=${subject}&body=${body}`;
+            try {
+                await sendOrderEmail(order);
+                resetForm();
+                showStatus(`Order submitted! Thank you, ${order.name}. We'll contact you by email to confirm.`, false);
+            } catch (error) {
+                console.error(error);
+                showStatus("Something went wrong sending your order. Opening your email app as a backup...", true);
+                setTimeout(() => sendWithMailto(order), 1200);
+            } finally {
+                setSending(false);
             }
         });
     }
