@@ -1,4 +1,9 @@
-/* 1. BRAND COLORS */
+/* 1. BRAND COLORS
+   Plum Haze  #6C5B7B
+   (write the other five here, the same way)
+   Headers: Playfair Display
+   Body: Inter
+*/
 
 :root {
     --plum: #6C5B7B;
@@ -29,7 +34,7 @@ html {
 }
 
 body {
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Inter', sans-serif;
     background: var(--chiffon);
     color: var(--ink);
     line-height: 1.7;
@@ -692,7 +697,7 @@ h1 em, h2 em {
 
 .footer-main {
     display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
     gap: 55px;
     padding-bottom: 55px;
 }
@@ -943,3 +948,6 @@ h1 em, h2 em {
     }
 }
 
+.hidden {
+    display: none;
+}

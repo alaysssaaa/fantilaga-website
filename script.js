@@ -5,7 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
     /* ---------- SETTINGS ---------- */
     
     const WEB3FORMS_ACCESS_KEY = "f499a1a8-9b8e-43ff-acde-6a74634d2b17";
-    const ORDER_EMAIL = "lael@gmail.com";
+    const ORDER_EMAIL = "laelscent@gmail.com";
 
 
     /* ---------- MOBILE MENU ---------- */
@@ -157,9 +157,9 @@ document.addEventListener("DOMContentLoaded", () => {
         let answers = []; // chosen option index for each question
 
         function showOnly(section) {
-            quizStart.style.display = section === "start" ? "block" : "none";
-            quizContent.style.display = section === "questions" ? "block" : "none";
-            quizResult.style.display = section === "result" ? "block" : "none";
+            quizStart.classList.toggle("hidden", section !== "start");
+            quizContent.classList.toggle("hidden", section !== "questions");
+            quizResult.classList.toggle("hidden", section !== "result");
         }
 
         function renderQuestion() {
